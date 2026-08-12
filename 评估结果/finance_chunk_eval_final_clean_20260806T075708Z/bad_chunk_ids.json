@@ -1,0 +1,10 @@
+{
+  "created_at": "2026-08-06T07:57:14.963369+00:00",
+  "strategy_version": "v4_plus",
+  "bad_threshold": 70.0,
+  "critical_threshold": 40.0,
+  "total_bad": 0,
+  "chunk_ids": [],
+  "by_kind": {},
+  "by_document": {}
+}

@@ -1,0 +1,253 @@
+[
+  {
+    "id": "train-rewrite-001",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "我们正在看D-甘露糖醇-JHK09PLYG23032-SD_25这份材料。"},
+      {"role": "assistant", "content": "好的，请继续提问。"}
+    ],
+    "current_query": "它主要有哪些用途？",
+    "expected_standalone_query": "D-甘露糖醇的主要用途有哪些？",
+    "expected_source": "D-甘露糖醇-JHK09PLYG23032-SD_25"
+  },
+  {
+    "id": "train-rewrite-002",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "前面讨论的是冷冻虾-EZK09FZO22244-SD_09的出厂质量。"}
+    ],
+    "current_query": "出厂检测按哪个标准，重点看什么？",
+    "expected_standalone_query": "冷冻虾产品出厂检测依据什么标准，主要检测指标有哪些？",
+    "expected_source": "冷冻虾-EZK09FZO22244-SD_09"
+  },
+  {
+    "id": "train-rewrite-003",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "卷材镀锌铁皮从辽宁出厂，经天津港海运到仰光，再陆运到目的地。"}
+    ],
+    "current_query": "这些环节分别有什么货损风险？",
+    "expected_standalone_query": "镀锌铁皮钢卷从出厂到目的港各运输环节的货损风险是什么？",
+    "expected_source": "卷材镀锌铁皮-ETK09CXM22789-SD_36"
+  },
+  {
+    "id": "train-rewrite-004",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "我们在分析MIDEL 7131合成酯变压器油。"}
+    ],
+    "current_query": "水分怎么测，最大使用限度呢？",
+    "expected_standalone_query": "MIDEL 7131合成酯变压器油的水分含量如何检测，最大使用限度是多少？",
+    "expected_source": "变压器合成酯油-_LLX09PSZ23338-SD_34"
+  },
+  {
+    "id": "train-rewrite-005",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "这次事故货物是圆锥破碎机-PZK09FZO22467-SD_17。"}
+    ],
+    "current_query": "裸装有什么风险，应该怎么装？",
+    "expected_standalone_query": "圆锥破碎机裸装运输有什么风险，建议采用什么装载方式？",
+    "expected_source": "圆锥破碎机-PZK09FZO22467-SD_17"
+  },
+  {
+    "id": "train-rewrite-006",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "继续分析增氧片-ZXK09FZO22579-SD_05的运输安全。"}
+    ],
+    "current_query": "什么情况下会爆炸？挤压积载会自燃吗？",
+    "expected_standalone_query": "增氧片在什么情况下会发生爆炸，是否会因挤压积载导致自燃？",
+    "expected_source": "增氧片-ZXK09FZO22579-SD_05"
+  },
+  {
+    "id": "train-rewrite-007",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "现在讨论气体绝缘金属封闭组合电器GIS。"}
+    ],
+    "current_query": "它的外壳用什么材料，有哪些特殊要求？",
+    "expected_standalone_query": "GIS设备的外壳材料是什么，有什么特殊要求？",
+    "expected_source": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23"
+  },
+  {
+    "id": "train-rewrite-008",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "上一问的设备是注塑机-EZK09HCB22788-SD_22。"}
+    ],
+    "current_query": "它的注射装置由什么组成，分别干什么用？",
+    "expected_standalone_query": "注塑机注射装置由哪些主要部件构成，功能是什么？",
+    "expected_source": "注塑机-EZK09HCB22788-SD_22"
+  },
+  {
+    "id": "train-rewrite-009",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "我们在研究蘑菇菌丝-RXK09CQD23178-SD_24的冷链运输。"}
+    ],
+    "current_query": "它运输时温度和通风怎么控制？",
+    "expected_standalone_query": "蘑菇菌丝运输的温度和通风条件是什么？",
+    "expected_source": "蘑菇菌丝-RXK09CQD23178-SD_24"
+  },
+  {
+    "id": "train-rewrite-010",
+    "split": "train",
+    "history": [
+      {"role": "user", "content": "锂电池储能柜-PZK09PND23291-SD_35准备运输。"}
+    ],
+    "current_query": "需要准备哪些安全证书？",
+    "expected_standalone_query": "锂电池储能柜运输需要哪些安全证书？",
+    "expected_source": "锂电池储能柜-PZK09PND23291-SD_35"
+  },
+  {
+    "id": "test-rewrite-001",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "我们正在分析变压器-RXX09FZO22622-SD_13运输时的三维冲击记录仪。"}
+    ],
+    "current_query": "数据怎么看？超过多少就要全面检查？",
+    "expected_standalone_query": "变压器运输冲击记录仪的数据如何解读，冲击超过多少需要全面检查？",
+    "expected_source": "变压器-RXX09FZO22622-SD_13"
+  },
+  {
+    "id": "test-rewrite-002",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "上一问是出口大蒜运输中的箱汗现象。"}
+    ],
+    "current_query": "这种现象怎么产生，怎么预防？",
+    "expected_standalone_query": "出口大蒜运输中的箱汗现象如何产生，怎样预防？",
+    "expected_source": "大蒜-LLX09FZO22674-SD_16"
+  },
+  {
+    "id": "test-rewrite-003",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "继续看致密硅灰微硅粉-AZC09CXM23246-SD_29。"}
+    ],
+    "current_query": "密度是多少？950kg包装对应多大容积？",
+    "expected_standalone_query": "致密硅灰的密度是多少，950kg包装对应的容积是多少？",
+    "expected_source": "微硅粉-AZC09CXM23246-SD_29"
+  },
+  {
+    "id": "test-rewrite-004",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "海水受损挖掘机-ZXK08PSZ23300-SD_32需要除锈。"}
+    ],
+    "current_query": "这几种常用方法各有什么优缺点？",
+    "expected_standalone_query": "工程机械常用除锈方法有哪些，各有什么优缺点？",
+    "expected_source": "挖掘机-ZXK08PSZ23300-SD_32"
+  },
+  {
+    "id": "test-rewrite-005",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "GIS设备型号中同时出现330kV和363kV。"}
+    ],
+    "current_query": "这两个电压是什么关系？",
+    "expected_standalone_query": "GIS设备330kV额定电压与363kV最高耐受电压是什么关系？",
+    "expected_source": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23_02"
+  },
+  {
+    "id": "test-rewrite-006",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "正在看GIS断路器ASK09FZO22302-SD_23_05。"}
+    ],
+    "current_query": "操作机构有哪几类，各有什么特点？",
+    "expected_standalone_query": "GIS断路器操作机构有哪几种类型，各有什么特点？",
+    "expected_source": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23_05"
+  },
+  {
+    "id": "test-rewrite-007",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "粗制氧化钴-HJK09FZO22540-SD04_02长时间泡过洪水。"}
+    ],
+    "current_query": "含水率大约多少？表面吸附水怎么估算？",
+    "expected_standalone_query": "粗制氧化钴长时间洪水浸泡后含水率大约多少，表面吸附水如何估算？",
+    "expected_source": "氧化钴-HJK09FZO22540-SD04_02"
+  },
+  {
+    "id": "test-rewrite-008",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "货物是水溶性聚乙烯醇纤维-CHL09COC22878-SD_26。"}
+    ],
+    "current_query": "包装是什么样，运输要注意什么？",
+    "expected_standalone_query": "水溶性聚乙烯醇纤维的包装方式是什么，运输中应注意什么？",
+    "expected_source": "水溶性聚乙烯醇纤维-CHL09COC22878-SD_26"
+  },
+  {
+    "id": "test-rewrite-009",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "我们在安排热浸镀锌卷钢-ASK09PBJ22937-SD_30运输。"}
+    ],
+    "current_query": "垫衬标准是什么？",
+    "expected_standalone_query": "热浸镀锌钢卷的运输垫衬标准是什么？",
+    "expected_source": "热浸镀锌卷钢_-ASK09PBJ22937-SD_30"
+  },
+  {
+    "id": "test-rewrite-010",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "继续讨论聚氯乙烯PVC树脂水湿问题。"}
+    ],
+    "current_query": "生产标准是什么？水分超标有什么影响？",
+    "expected_standalone_query": "聚氯乙烯树脂的生产标准是什么，水分含量超标有什么影响？",
+    "expected_source": "聚氯乙烯（PVC）-PZK09FZO22834_&_PZK09FZO22967-SD18(1)"
+  },
+  {
+    "id": "test-rewrite-011",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "现在要判断钢卷-CXK09FZO21855-SD_02的运输货损责任。"}
+    ],
+    "current_query": "常见损坏有哪些？怎么区分装船前和运输中造成的？",
+    "expected_standalone_query": "钢卷运输常见损坏形式有哪些，如何区分装船前和运输中造成的损坏？",
+    "expected_source": "钢卷-CXK09FZO21855-SD_02"
+  },
+  {
+    "id": "test-rewrite-012",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "我们在看阻燃剂-LYX09FZO2263-SD_11中的HFB300+。"}
+    ],
+    "current_query": "它是干什么用的？",
+    "expected_standalone_query": "阻燃剂HFB300+的用途是什么？",
+    "expected_source": "阻燃剂-LYX09FZO2263-SD_11"
+  },
+  {
+    "id": "test-rewrite-013",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "风电轮毂-ZXX09PSZ22835-SD_27_02内部有变桨电机。"}
+    ],
+    "current_query": "它有什么作用，受损后还有残值吗？",
+    "expected_standalone_query": "风电轮毂内部变桨电机的作用是什么，受损后是否有回收或残值？",
+    "expected_source": "风电轮毂-ZXX09PSZ22835-SD_27_02"
+  },
+  {
+    "id": "test-rewrite-014",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "继续分析风电轮毂-ZXX09PSZ22835-SD_27_02内部结构。"}
+    ],
+    "current_query": "里面主要有哪些组件，各自干什么？",
+    "expected_standalone_query": "风电轮毂内部有哪些主要组件，各自功能是什么？",
+    "expected_source": "风电轮毂-ZXX09PSZ22835-SD_27_02"
+  },
+  {
+    "id": "test-rewrite-015",
+    "split": "test",
+    "history": [
+      {"role": "user", "content": "货物是马来酸酐-YKK09FZO22671-SD_14。"}
+    ],
+    "current_query": "熔点、沸点多少？什么条件下会分解？",
+    "expected_standalone_query": "马来酸酐的熔点和沸点是多少，什么条件下会分解？",
+    "expected_source": "马来酸酐-YKK09FZO22671-SD_14"
+  }
+]

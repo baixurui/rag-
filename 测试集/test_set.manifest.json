@@ -1,0 +1,278 @@
+{
+  "pipeline": "sample_test_set_v1",
+  "timestamp": "2026-07-30T18:46:17.712413",
+  "total_source_docs": 40,
+  "test_set_size": 30,
+  "samples": [
+    {
+      "index": 1,
+      "doc_id": "水溶性聚乙烯醇纤维-CHL09COC22878-SD_26",
+      "category": "其他",
+      "difficulty": "medium",
+      "reference": "CHL/09/COC/22878",
+      "question": "水溶性聚乙烯醇纤维（PVA纤维）在运输中受潮结块后是否影响使用？什么条件下会溶解？",
+      "needs_review": false
+    },
+    {
+      "index": 2,
+      "doc_id": "赖氨酸盐酸盐-ZX09FZO22464-SD_12",
+      "category": "其他",
+      "difficulty": "easy",
+      "reference": "ZX/09/FZO/22464",
+      "question": "L-赖氨酸盐酸盐在潮湿环境和紫外线照射下会发生什么变化？",
+      "needs_review": false
+    },
+    {
+      "index": 3,
+      "doc_id": "变压器合成酯油-_LLX09PSZ23338-SD_34",
+      "category": "化工品",
+      "difficulty": "medium",
+      "reference": "LLX/09/PSZ/23338",
+      "question": "MIDEL 7131合成酯变压器油与雨水和空气反应后能否净化再次利用？",
+      "needs_review": false
+    },
+    {
+      "index": 4,
+      "doc_id": "微硅粉-AZC09CXM23246-SD_29",
+      "category": "化工品",
+      "difficulty": "medium",
+      "reference": "AZC/09/CXM/23246",
+      "question": "Densified Micro Silica（致密硅灰）结块的原因是什么？与水接触后能否继续使用？",
+      "needs_review": false
+    },
+    {
+      "index": 5,
+      "doc_id": "马来酸酐-YKK09FZO22671-SD_14",
+      "category": "化工品",
+      "difficulty": "medium",
+      "reference": "",
+      "question": "马来酸酐在运输中结块的原因是什么？存储和运输有什么要求？",
+      "needs_review": false
+    },
+    {
+      "index": 6,
+      "doc_id": "阻燃剂-LYX09FZO2263-SD_11",
+      "category": "化工品",
+      "difficulty": "easy",
+      "reference": "",
+      "question": "阻燃剂颗粒受潮或混入杂质后，性能是否会受到影响？能否继续加工使用？",
+      "needs_review": false
+    },
+    {
+      "index": 7,
+      "doc_id": "氧化钴-HJK09FZO22540-SD_04",
+      "category": "化工品",
+      "difficulty": "easy",
+      "reference": "HJK/09/FZO/22540",
+      "question": "粗制氧化钴遇水后是否会发生化学变化？",
+      "needs_review": false
+    },
+    {
+      "index": 8,
+      "doc_id": "聚氯乙烯（PVC）-PZK09FZO22834_&_PZK09FZO22967-SD18(1)",
+      "category": "化工品",
+      "difficulty": "medium",
+      "reference": "PZK/09/FZO/22834",
+      "question": "聚氯乙烯（PVC）树脂水湿后能否恢复继续使用？恢复和销毁途径有哪些？",
+      "needs_review": false
+    },
+    {
+      "index": 9,
+      "doc_id": "挖掘机-ZXK08PSZ23300-SD_32",
+      "category": "工业设备",
+      "difficulty": "hard",
+      "reference": "ZXK/08/PSZ/23300",
+      "question": "海水受损的挖掘机等工程机械能否维修？除锈后能否继续使用？",
+      "needs_review": false
+    },
+    {
+      "index": 10,
+      "doc_id": "硒鼓-PZK09CQD22928-SD_20",
+      "category": "工业设备",
+      "difficulty": "easy",
+      "reference": "PZK/09/CQD/22928",
+      "question": "硒鼓（感光鼓）受潮后有什么影响？能否继续使用？恢复方式有哪些？",
+      "needs_review": false
+    },
+    {
+      "index": 11,
+      "doc_id": "圆锥破碎机-PZK09FZO22467-SD_17",
+      "category": "工业设备",
+      "difficulty": "hard",
+      "reference": "PZK/09/FZO/22467",
+      "question": "圆锥破碎机从平板车上掉落受损后能否维修？精密度要求有多高？",
+      "needs_review": false
+    },
+    {
+      "index": 12,
+      "doc_id": "旅客登机桥-LAX09FZO21966-SD_21",
+      "category": "工业设备",
+      "difficulty": "medium",
+      "reference": "LAX/09/FZO/21966",
+      "question": "旅客登机桥的海水浸泡损坏有哪些主要表现？关键维修部位是什么？",
+      "needs_review": false
+    },
+    {
+      "index": 13,
+      "doc_id": "风电轮毂-ZXX09PSZ22835-SD_27",
+      "category": "工业设备",
+      "difficulty": "medium",
+      "reference": "ZXX/09/PSZ/22835",
+      "question": "风电轮毂在运输中受损后，主要检查和修复方案是什么？",
+      "needs_review": false
+    },
+    {
+      "index": 14,
+      "doc_id": "注塑机-EZK09HCB22788-SD_22",
+      "category": "工业设备",
+      "difficulty": "hard",
+      "reference": "",
+      "question": "注塑机合模装置吊装掉落受损后，更换全部受损部件的方案合理吗？为什么费用可能高于新机？",
+      "needs_review": false
+    },
+    {
+      "index": 15,
+      "doc_id": "注塑机-EZK09HCB22788-SD_22_02",
+      "category": "工业设备",
+      "difficulty": "medium",
+      "reference": "EZK/09/HCB/22788",
+      "question": "注塑机的合模装置对精密度有什么要求？受损部件能否修复？",
+      "needs_review": false
+    },
+    {
+      "index": 16,
+      "doc_id": "热浸镀锌卷钢_-ASK09PBJ22937-SD_30",
+      "category": "建材/金属",
+      "difficulty": "medium",
+      "reference": "ASK/09/PBJ/22937",
+      "question": "热镀锌钢卷表面的黑斑是什么？产生的原因是什么？",
+      "needs_review": false
+    },
+    {
+      "index": 17,
+      "doc_id": "浮法玻璃-EZK09FZO22244-SD_07",
+      "category": "建材/金属",
+      "difficulty": "medium",
+      "reference": "EZK/09/FZO/22244",
+      "question": "浮法玻璃在运输中铝袋破损导致玻璃表面出现腐蚀斑点，是什么原因？对使用有何影响？",
+      "needs_review": false
+    },
+    {
+      "index": 18,
+      "doc_id": "卷材镀锌铁皮-ETK09CXM22789-SD_36",
+      "category": "建材/金属",
+      "difficulty": "hard",
+      "reference": "ETK/09/CXM/22789",
+      "question": "卷材镀锌铁皮的白锈、红锈和黑斑分别是如何产生的？三者有什么区别？",
+      "needs_review": false
+    },
+    {
+      "index": 19,
+      "doc_id": "轮辋铁配重-YLX09CSH23263-SD_33",
+      "category": "建材/金属",
+      "difficulty": "easy",
+      "reference": "YLX/09/CSH/23263",
+      "question": "轮辋铁配重（平衡块）水湿锈蚀后是否影响使用？",
+      "needs_review": false
+    },
+    {
+      "index": 20,
+      "doc_id": "胶合板-CHL09FZO21856-SD_03",
+      "category": "建材/金属",
+      "difficulty": "medium",
+      "reference": "CHL/09/FZO/21856",
+      "question": "胶合板在散装船运输中应如何正确包装？受潮后对质量有何影响？",
+      "needs_review": false
+    },
+    {
+      "index": 21,
+      "doc_id": "锂电池储能柜-PZK09PND23291-SD_35",
+      "category": "电气设备",
+      "difficulty": "medium",
+      "reference": "PZK/09/PND/23291",
+      "question": "锂电池储能柜水湿后能否修复？主要风险和判断依据是什么？",
+      "needs_review": false
+    },
+    {
+      "index": 22,
+      "doc_id": "锂电池模组-PZK09PND22917-SD_28",
+      "category": "电气设备",
+      "difficulty": "medium",
+      "reference": "PZK/09/PND/22917",
+      "question": "锂电池组受潮后如何检测性能和安全性？有哪些修复方法？",
+      "needs_review": false
+    },
+    {
+      "index": 23,
+      "doc_id": "变压器-RXX09FZO22622-SD_13",
+      "category": "电气设备",
+      "difficulty": "hard",
+      "reference": "RXX/09/FZO/22622",
+      "question": "变压器在运输过程中受到冲击后，需要进行哪些检测来评估是否受损？",
+      "needs_review": false
+    },
+    {
+      "index": 24,
+      "doc_id": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23",
+      "category": "电气设备",
+      "difficulty": "easy",
+      "reference": "ASK/09/FZO/22302",
+      "question": "气体绝缘金属全封闭组合电器（GIS）中SF6的作用是什么？泄漏有哪些风险？",
+      "needs_review": false
+    },
+    {
+      "index": 25,
+      "doc_id": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23_05",
+      "category": "电气设备",
+      "difficulty": "medium",
+      "reference": "ASK/09/FZO/22302",
+      "question": "气体绝缘组合电器（GIS）在运输中受冲击后应进行哪些检查？",
+      "needs_review": false
+    },
+    {
+      "index": 26,
+      "doc_id": "气体绝缘金属全封闭组合电器-ASK09FZO22302-SD_23_03",
+      "category": "电气设备",
+      "difficulty": "hard",
+      "reference": "ASK/09/FZO/22302",
+      "question": "气体绝缘组合电器（GIS）的现场交接试验包含哪些关键项目？",
+      "needs_review": false
+    },
+    {
+      "index": 27,
+      "doc_id": "生姜-UNX09CSH22718-SD_15",
+      "category": "食品/农产品",
+      "difficulty": "medium",
+      "reference": "UNX/09/CSH/22718",
+      "question": "鲜姜在冷藏集装箱运输中腐烂的原因是什么？通风量对保鲜有什么影响？",
+      "needs_review": false
+    },
+    {
+      "index": 28,
+      "doc_id": "冷冻虾-EZK09FZO22244-SD_09",
+      "category": "食品/农产品",
+      "difficulty": "easy",
+      "reference": "EZK/09/FZO/2128",
+      "question": "冷冻虾在运输中温度未达标的危害是什么？需要检测哪些参数来评估是否降等或报废？",
+      "needs_review": false
+    },
+    {
+      "index": 29,
+      "doc_id": "D-甘露糖醇-JHK09PLYG23032-SD_25",
+      "category": "食品/农产品",
+      "difficulty": "medium",
+      "reference": "JHK/09/PLYG/23032",
+      "question": "D-甘露糖醇是否容易引起虫损？采用热处理灭虫是否会影响其质量和重量？",
+      "needs_review": false
+    },
+    {
+      "index": 30,
+      "doc_id": "大蒜-LLX09FZO22674-SD_16",
+      "category": "食品/农产品",
+      "difficulty": "easy",
+      "reference": "",
+      "question": "出口大蒜在集装箱运输中对温湿度有什么要求？常见的货损原因有哪些？",
+      "needs_review": false
+    }
+  ]
+}

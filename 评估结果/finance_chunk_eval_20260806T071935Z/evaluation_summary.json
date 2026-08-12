@@ -1,0 +1,354 @@
+{
+  "created_at": "2026-08-06T07:19:42.781993+00:00",
+  "scope": {
+    "strategy_version": "v4_plus",
+    "document_status": "READY",
+    "job_status": "SUCCEEDED",
+    "version_policy": "document_chunks.index_version = documents.index_version"
+  },
+  "thresholds": {
+    "bad_threshold": 70.0,
+    "critical_threshold": 40.0,
+    "warning_threshold": 70.0
+  },
+  "weights": {
+    "token_size": 0.2,
+    "boundary": 0.12,
+    "cleanliness": 0.13,
+    "density": 0.12,
+    "metadata_context": 0.1,
+    "hierarchy": 0.18,
+    "retrieval_readiness": 0.1,
+    "overlap_redundancy": 0.05
+  },
+  "document_count": 8,
+  "chunk_count": 1466,
+  "bad_count": 17,
+  "bad_ratio": 0.0116,
+  "overall": {
+    "count": 1466,
+    "avg": 94.07,
+    "median": 94.78,
+    "min": 69.27,
+    "max": 100.0,
+    "below_70": 1
+  },
+  "by_kind": {
+    "parent": {
+      "chunk_count": 580,
+      "bad_count": 1,
+      "bad_ratio": 0.0017,
+      "overall": {
+        "count": 580,
+        "avg": 91.57,
+        "median": 91.59,
+        "min": 80.12,
+        "max": 99.65,
+        "below_70": 0
+      },
+      "token_size": {
+        "count": 580,
+        "avg": 66.33,
+        "median": 66.12,
+        "min": 40.0,
+        "max": 99.85,
+        "below_70": 328
+      }
+    },
+    "child": {
+      "chunk_count": 886,
+      "bad_count": 16,
+      "bad_ratio": 0.0181,
+      "overall": {
+        "count": 886,
+        "avg": 95.7,
+        "median": 96.34,
+        "min": 69.27,
+        "max": 100.0,
+        "below_70": 1
+      },
+      "token_size": {
+        "count": 886,
+        "avg": 87.51,
+        "median": 89.93,
+        "min": 3.33,
+        "max": 100.0,
+        "below_70": 61
+      }
+    }
+  },
+  "dimensions": {
+    "token_size": {
+      "label": "Token 长度适配",
+      "count": 1466,
+      "avg": 79.13,
+      "median": 84.03,
+      "min": 3.33,
+      "max": 100.0,
+      "below_70": 389
+    },
+    "boundary": {
+      "label": "边界完整性",
+      "count": 1466,
+      "avg": 89.52,
+      "median": 90.0,
+      "min": 45.0,
+      "max": 100.0,
+      "below_70": 31
+    },
+    "cleanliness": {
+      "label": "文本清洁度",
+      "count": 1466,
+      "avg": 97.98,
+      "median": 100.0,
+      "min": 50.0,
+      "max": 100.0,
+      "below_70": 4
+    },
+    "density": {
+      "label": "信息密度",
+      "count": 1466,
+      "avg": 98.13,
+      "median": 100.0,
+      "min": 5.0,
+      "max": 100.0,
+      "below_70": 39
+    },
+    "metadata_context": {
+      "label": "上下文与元数据",
+      "count": 1466,
+      "avg": 99.84,
+      "median": 100.0,
+      "min": 90.0,
+      "max": 100.0,
+      "below_70": 0
+    },
+    "hierarchy": {
+      "label": "父子结构完整性",
+      "count": 1466,
+      "avg": 100.0,
+      "median": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "below_70": 0
+    },
+    "retrieval_readiness": {
+      "label": "检索就绪度",
+      "count": 1466,
+      "avg": 100.0,
+      "median": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "below_70": 0
+    },
+    "overlap_redundancy": {
+      "label": "重叠与冗余",
+      "count": 1466,
+      "avg": 100.0,
+      "median": 100.0,
+      "min": 100.0,
+      "max": 100.0,
+      "below_70": 0
+    }
+  },
+  "top_issues": [
+    {
+      "code": "abrupt_end",
+      "count": 702
+    },
+    {
+      "code": "below_min_tokens",
+      "count": 516
+    },
+    {
+      "code": "repeated_symbols",
+      "count": 111
+    },
+    {
+      "code": "duplicate_lines",
+      "count": 60
+    },
+    {
+      "code": "unbalanced_brackets",
+      "count": 55
+    },
+    {
+      "code": "suspicious_title_path",
+      "count": 24
+    },
+    {
+      "code": "low_meaningful_ratio",
+      "count": 15
+    },
+    {
+      "code": "abrupt_start",
+      "count": 13
+    },
+    {
+      "code": "dangling_end",
+      "count": 12
+    },
+    {
+      "code": "extremely_short",
+      "count": 11
+    },
+    {
+      "code": "starts_mid_list",
+      "count": 7
+    },
+    {
+      "code": "low_information",
+      "count": 6
+    },
+    {
+      "code": "excessive_whitespace",
+      "count": 6
+    },
+    {
+      "code": "context_dependent_start",
+      "count": 4
+    },
+    {
+      "code": "control_characters",
+      "count": 2
+    },
+    {
+      "code": "very_low_information",
+      "count": 2
+    },
+    {
+      "code": "mostly_numeric",
+      "count": 2
+    }
+  ],
+  "documents": [
+    {
+      "document_id": "c424c3b0-8f5e-4d3a-9821-cf067d5e6489",
+      "filename": "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf",
+      "index_version": 5,
+      "chunk_count": 47,
+      "parent_count": 15,
+      "child_count": 32,
+      "bad_count": 3,
+      "bad_ratio": 0.0638,
+      "average_score": 95.04,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 11,
+      "semantic_fallback_parents": 4,
+      "case_sections": 13
+    },
+    {
+      "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+      "filename": "国电电力.pdf",
+      "index_version": 1,
+      "chunk_count": 97,
+      "parent_count": 36,
+      "child_count": 61,
+      "bad_count": 4,
+      "bad_ratio": 0.0412,
+      "average_score": 93.29,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 10,
+      "semantic_fallback_parents": 26,
+      "case_sections": 4
+    },
+    {
+      "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+      "filename": "【兴证电子】世运电路2023中报点评.pdf",
+      "index_version": 1,
+      "chunk_count": 49,
+      "parent_count": 16,
+      "child_count": 33,
+      "bad_count": 2,
+      "bad_ratio": 0.0408,
+      "average_score": 92.63,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 2,
+      "semantic_fallback_parents": 14,
+      "case_sections": 0
+    },
+    {
+      "document_id": "9af0df79-fe8a-4908-bc50-1f877a1af4e9",
+      "filename": "芯片发展.pdf",
+      "index_version": 1,
+      "chunk_count": 116,
+      "parent_count": 46,
+      "child_count": 70,
+      "bad_count": 2,
+      "bad_ratio": 0.0172,
+      "average_score": 94.4,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 23,
+      "semantic_fallback_parents": 23,
+      "case_sections": 3
+    },
+    {
+      "document_id": "b301f3ff-7109-4a96-9705-3015d2c0f120",
+      "filename": "中金公司2025年中期报告.pdf",
+      "index_version": 1,
+      "chunk_count": 750,
+      "parent_count": 293,
+      "child_count": 457,
+      "bad_count": 6,
+      "bad_ratio": 0.008,
+      "average_score": 94.39,
+      "sequence_valid": true,
+      "semantic_error": "semantic_unit_limit_exceeded:1273>256",
+      "semantic_applied_parents": 0,
+      "semantic_fallback_parents": 293,
+      "case_sections": 237
+    },
+    {
+      "document_id": "bd547c31-5be2-4b7e-a141-6d75ba30ca92",
+      "filename": "2024年大模型产业发展报告.pdf",
+      "index_version": 1,
+      "chunk_count": 170,
+      "parent_count": 78,
+      "child_count": 92,
+      "bad_count": 0,
+      "bad_ratio": 0.0,
+      "average_score": 94.07,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 29,
+      "semantic_fallback_parents": 49,
+      "case_sections": 25
+    },
+    {
+      "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+      "filename": "同仁堂研报.pdf",
+      "index_version": 1,
+      "chunk_count": 189,
+      "parent_count": 80,
+      "child_count": 109,
+      "bad_count": 0,
+      "bad_ratio": 0.0,
+      "average_score": 93.61,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 25,
+      "semantic_fallback_parents": 55,
+      "case_sections": 19
+    },
+    {
+      "document_id": "f2034eca-5e2d-4c01-bffb-b03e5c411f6b",
+      "filename": "润本股份.pdf",
+      "index_version": 1,
+      "chunk_count": 48,
+      "parent_count": 16,
+      "child_count": 32,
+      "bad_count": 0,
+      "bad_ratio": 0.0,
+      "average_score": 92.0,
+      "sequence_valid": true,
+      "semantic_error": "",
+      "semantic_applied_parents": 4,
+      "semantic_fallback_parents": 12,
+      "case_sections": 2
+    }
+  ]
+}

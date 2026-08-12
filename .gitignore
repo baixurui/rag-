@@ -1,0 +1,67 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+!.env.autodl.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# RAGAS local checkpoints and caches
+.ragas-cache/
+
+# Local assistant/spec runtime state
+.claude/
+.superpowers/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+.vite/
+
+# Runtime data and business datasets
+/data/
+storage/
+backend/storage/
+frontend/storage/
+logs/
+backups/
+checkpoints/
+runtime/
+qdrant/
+redis/
+
+# Generated exports and local caches
+数据分块/
+cache/
+tmp-models-cache/
+mineru-env/
+models/
+.Trash-0/
+
+# Archives and editor files
+*.tar.gz
+*.zip
+*.doc
+*.docx
+*.pdf
+*.xlsx
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*~
+*.orig
+
+# Local databases outside the canonical data directory
+test.db
+backend/test.db
+frontend/test.db

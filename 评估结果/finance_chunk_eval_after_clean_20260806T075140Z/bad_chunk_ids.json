@@ -1,0 +1,25 @@
+{
+  "created_at": "2026-08-06T07:51:47.237766+00:00",
+  "strategy_version": "v4_plus",
+  "bad_threshold": 70.0,
+  "critical_threshold": 40.0,
+  "total_bad": 2,
+  "chunk_ids": [
+    "30f96d97-b485-58f1-a893-7b9995c41d07",
+    "5d1c8e82-51a6-5d83-a396-464c85e1e36e"
+  ],
+  "by_kind": {
+    "parent": [
+      "30f96d97-b485-58f1-a893-7b9995c41d07"
+    ],
+    "child": [
+      "5d1c8e82-51a6-5d83-a396-464c85e1e36e"
+    ]
+  },
+  "by_document": {
+    "bd547c31-5be2-4b7e-a141-6d75ba30ca92": [
+      "30f96d97-b485-58f1-a893-7b9995c41d07",
+      "5d1c8e82-51a6-5d83-a396-464c85e1e36e"
+    ]
+  }
+}

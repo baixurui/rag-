@@ -1,0 +1,1683 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-06T08:52:34.697613+00:00",
+  "source": {
+    "integrated_json": "/root/autodl-tmp/my-rag/数据分块/整合分块.json",
+    "database": "/root/autodl-tmp/my-rag/data/rag.db",
+    "image_root": "/root/autodl-tmp/my-rag/storage/parsed/mineru-images"
+  },
+  "selection_policy": {
+    "target_count": 30,
+    "method": "manual_coverage_sampling_from_integrated_chunks",
+    "notes": [
+      "优先选择可由证据块直接验证的金融事实、数值和表格问题。",
+      "覆盖8份文档，并保留证据条目的表格、图片、父块、子块等属性。",
+      "图片目前没有可靠caption或页码语义，因此仅纳入图片资产元数据题。",
+      "避免目录、免责声明和低信息来源说明作为主要证据。"
+    ]
+  },
+  "summary": {
+    "count": 30,
+    "question_type_counts": {
+      "comparison": 1,
+      "image_metadata": 2,
+      "numeric_fact": 11,
+      "synthesis": 2,
+      "table_lookup": 6,
+      "text_fact": 3,
+      "text_numeric": 5
+    },
+    "difficulty_counts": {
+      "easy": 9,
+      "hard": 3,
+      "medium": 18
+    },
+    "evidence_category_counts": {
+      "图片": 2,
+      "文本": 17,
+      "表单": 6,
+      "表格": 6
+    },
+    "evidence_role_counts": {
+      "图片资产": 2,
+      "子块": 26,
+      "父块": 3
+    },
+    "document_evidence_counts": {
+      "2024年大模型产业发展报告.pdf": 4,
+      "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf": 3,
+      "【兴证电子】世运电路2023中报点评.pdf": 5,
+      "中金公司2025年中期报告.pdf": 3,
+      "同仁堂研报.pdf": 8,
+      "国电电力.pdf": 5,
+      "润本股份.pdf": 1,
+      "芯片发展.pdf": 2
+    }
+  },
+  "tests": [
+    {
+      "id": "finance_eval_001",
+      "question": "大模型在银行金融场景中主要赋能了哪些服务？",
+      "expected_answer": "以银行为例，大模型赋能个性化服务、电子营销、金融欺诈检测和信贷支持：可基于客户数据提供定制财务和产品计划，根据客户行为生成个性化电子邮件，辅助检索大量数据识别欺诈行为，并为信贷部门生成高质量信贷方案建议。",
+      "answer_keywords": [
+        "个性化服务",
+        "电子营销",
+        "金融欺诈检测",
+        "信贷支持"
+      ],
+      "question_type": "text_fact",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:e8bddb00-07d8-5f85-afaf-c44658926b04"
+      ],
+      "source_documents": [
+        "2024年大模型产业发展报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:e8bddb00-07d8-5f85-afaf-c44658926b04",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "bd547c31-5be2-4b7e-a141-6d75ba30ca92",
+          "document_name": "2024年大模型产业发展报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "e8bddb00-07d8-5f85-afaf-c44658926b04",
+          "chunk_index": 31,
+          "title_path": "1.3.3 金融场景",
+          "token_count": 156,
+          "index_version": 3,
+          "excerpt": "金融行业存在前、中和后台的业务划分，在数字经济时代的浪潮中，相关业务已被大模型全局赋能提升效率。以银行为例，对话机器人、虚拟助理已经逐渐出现在个性化服务、电子营销、金融欺诈检测、信贷支持等服务场景中。 个性化服务方面，银行大模型以客户数据为依据，为客户提供定制的财务和产品计划；电子营销方面，大模型根据客户行为偏好生成个性化电子邮件；金融欺诈检测方面，大模型赋能专业人员检索大量数据识别欺诈行为；信贷支持方面，大模型通过分析海量生产生活和信用数据，为信贷部门人员生成高质量的信贷方案建议，减少银行贷款收益损失。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_002",
+      "question": "报告如何区分云侧大模型和端侧大模型的应用与优势？",
+      "expected_answer": "云侧大模型依托强算力和海量训练数据，可提供语言理解、知识问答、数学推理、代码生成等能力，并服务C端智能问答、文本/图片/视频生成和B端营销、客服、会议记录、文本翻译、预算管理等场景。端侧大模型主要运行在手机、PC等终端上，面向C端用户，优势是成本低、移动性强、数据更安全，可减少云端服务器成本并降低个人数据上传云端的隐私风险。",
+      "answer_keywords": [
+        "云侧",
+        "端侧",
+        "成本低",
+        "数据安全",
+        "手机",
+        "PC"
+      ],
+      "question_type": "comparison",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:71521926-8bad-5d88-ba67-1097a5fa703e",
+        "chunk:021c4597-db75-5951-92ce-ded3ef322cf2"
+      ],
+      "source_documents": [
+        "2024年大模型产业发展报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:71521926-8bad-5d88-ba67-1097a5fa703e",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "bd547c31-5be2-4b7e-a141-6d75ba30ca92",
+          "document_name": "2024年大模型产业发展报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "71521926-8bad-5d88-ba67-1097a5fa703e",
+          "chunk_index": 113,
+          "title_path": "4.1 AI 云侧与端侧大模型满足不同需求，C 端用户将成为端侧的主要客群",
+          "token_count": 272,
+          "index_version": 3,
+          "excerpt": "我国云侧大模型百花齐放数量众多，以百度文心一言、阿里通义千问、科大讯飞星火、腾讯混元等为代表。 强大的算力和海量的训练数据库，支撑大语言模型高参数，云侧大模型能够提供语言理解、知识问答、数学推理、代码生成等能力。 一方面，面向C 端个人用户，云侧大模型提供智能问答、文本生成、图片生成、视频生成等功能。 另一方面，面向B 端企业用户，云侧大模型变革企业传统业务模式，提供营销、客服、会议记录、文本翻译、预算管理等个性化服务。 端侧大模型具有成本低、移动性强、数据安全等优势,主要应用在手机、PC等终端设备上。 端侧大模型主要面向C 端用户，重塑传统个人设备的使用方式和习惯，提供手机文档搜索、智能识屏、图像创作、生活助手、出行助手等专属服务。 成本方面，根据云侧大模型每次调用成本、用户数、用户使用频率不同，云侧大模型服务器每年成本可达数亿或数十亿，高昂的服务器支出成为各大厂商发展大模型的障碍。"
+        },
+        {
+          "item_id": "chunk:021c4597-db75-5951-92ce-ded3ef322cf2",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "bd547c31-5be2-4b7e-a141-6d75ba30ca92",
+          "document_name": "2024年大模型产业发展报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "021c4597-db75-5951-92ce-ded3ef322cf2",
+          "chunk_index": 114,
+          "title_path": "4.1 AI 云侧与端侧大模型满足不同需求，C 端用户将成为端侧的主要客群",
+          "token_count": 141,
+          "index_version": 3,
+          "excerpt": "将大模型端侧化，能把一部分云端计算转移给终端，从而大大降低云端服务器成本。 安全方面，由于端侧大模型数据保存在本地，个人数据不需要上传云端，个人隐私数据更加安全。 丰富的使用场景、较低的模型成本、安全的隐私保护，使得未来大模型端侧化可能成为趋势。 瑞银预计生成式 AI 智能手机出货量将从 2023 年的 5000 万部增长到 2027 年的 5.83 亿部，到 2027 年收入将达 5130 亿美元。 未来面向广大C 端用户的端侧大模型市场前景广阔。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_003",
+      "question": "2024年《政府工作报告》对人工智能提出了什么行动？哪些地方发布了AI大模型相关政策？",
+      "expected_answer": "2024年《政府工作报告》提出开展“人工智能+”行动。报告还提到北京、深圳、杭州、成都、福建、安徽、上海、广东等地均发布了AI大模型相关政策。",
+      "answer_keywords": [
+        "人工智能+",
+        "北京",
+        "深圳",
+        "杭州",
+        "上海",
+        "广东"
+      ],
+      "question_type": "text_fact",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:a896a231-6f52-58ad-b84d-42b4cafd21c7"
+      ],
+      "source_documents": [
+        "2024年大模型产业发展报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:a896a231-6f52-58ad-b84d-42b4cafd21c7",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "bd547c31-5be2-4b7e-a141-6d75ba30ca92",
+          "document_name": "2024年大模型产业发展报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "a896a231-6f52-58ad-b84d-42b4cafd21c7",
+          "chunk_index": 13,
+          "title_path": "1.1 中国 AI 大模型产业发展政策驱动力",
+          "token_count": 308,
+          "index_version": 3,
+          "excerpt": "近年来，我国始终高度重视人工智能发展机遇和顶层设计，发布多项人工智能支持政策，国务院于 2017 年发布《新一代人工智能发展规划》。 科技部等六部门也于2022 年印发《关于加快场景创新 以人工智能高水平应用促进经济高质量发展的指导意见》对规划进行落实。 2024 年《政府工作报告》中提出开展“人工智能+”行动。 伴随人工智能领域中大模型技术的快速发展，我国各地方政府出台相关支持政策，加快大模型产业的持续发展。 当前，北京、深圳、杭州、成都、福建、安徽、上海、广东等地均发布了关于 AI 大模型的相关政策。 具体来看，北京着力推动大模型相关技术创新，构建高效协同的大模型技术产业生态； 上海强调打造具备国际竞争力的大模型； 深圳重点支持打造基于国内外芯片和算法的开源通用大模型，支持重点企业持续研发和迭代商用通用大模型； 安徽从资源方面着手吸引大模型企业入驻； 成都着力推动大模型相关技术创新，重点研发和迭代 CV 大模型、NLP 大模"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_004",
+      "question": "摩尔线程2022-2024年的营业收入和归母净利润分别是多少？管理层对2025年全年收入和净利润亏损有什么预测？",
+      "expected_answer": "摩尔线程2022-2024年营业收入分别为0.46亿元、1.24亿元、4.38亿元；归母净利润分别为-18.94亿元、-17.03亿元、-16.18亿元。管理层预计2025年全年营业收入同比增长177.79%至241.65%，净利润亏损同比收窄27.82%至54.89%。",
+      "answer_keywords": [
+        "0.46亿元",
+        "1.24亿元",
+        "4.38亿元",
+        "-18.94亿元",
+        "-17.03亿元",
+        "-16.18亿元",
+        "177.79%",
+        "241.65%"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:fb4c0444-a28d-5e29-a593-8297a2919d02"
+      ],
+      "source_documents": [
+        "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:fb4c0444-a28d-5e29-a593-8297a2919d02",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "c424c3b0-8f5e-4d3a-9821-cf067d5e6489",
+          "document_name": "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "fb4c0444-a28d-5e29-a593-8297a2919d02",
+          "chunk_index": 1,
+          "title_path": "第 1 页",
+          "token_count": 199,
+          "index_version": 6,
+          "excerpt": "2025年11月16日 公司研究●证券研究报告 摩尔线程（688795.SH） 投资要点 • 下周三（11月19日）有一家科创板上市公司“摩尔线程”询价。 • 摩尔线程（688795）：公司主要从事 GPU及相关产品的研发、设计和销售。 公司 2022-2024年分别实现营业收入0.46亿元/1.24亿元/4.38亿元，2023年至2024 年YOY依次为 169.01%/253.65%； 实现归母净利润-18.94亿元/-17.03亿元/-16.18 亿元，2023年至2024年YOY依次为 10.10%/4.97%。 根据公司管理层初步预测， 公司2025全年营业收入较上年同期增长177.79%至241.65%，净利润亏损较上年 同期收窄27.82%至54.89%。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_005",
+      "question": "摩尔线程2025H1主营业务收入按产品类别如何拆分？哪一类是主要收入来源？",
+      "expected_answer": "2025H1摩尔线程主营业务收入中，AI智算为6.65亿元，占94.85%；专业图形加速0.29亿元，占4.19%；桌面级图形加速346.34万元，占0.49%；SoC为254.20万元，占0.36%；其他产品75.47万元，占0.11%。AI智算收入占比最高，是现阶段主要收入来源。",
+      "answer_keywords": [
+        "AI智算",
+        "6.65亿元",
+        "94.85%",
+        "专业图形加速",
+        "SoC",
+        "0.36%"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:81392e29-306a-5f10-9b35-0f3a7eaf588b"
+      ],
+      "source_documents": [
+        "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:81392e29-306a-5f10-9b35-0f3a7eaf588b",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "子块",
+          "document_id": "c424c3b0-8f5e-4d3a-9821-cf067d5e6489",
+          "document_name": "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "81392e29-306a-5f10-9b35-0f3a7eaf588b",
+          "chunk_index": 15,
+          "title_path": "第 1 页 > 第 4 页 > （一）基本财务状况",
+          "token_count": 262,
+          "index_version": 6,
+          "excerpt": "净利润亏损7.24亿元，亏损幅度较2024年同期 收窄18.71%。 2025H1，公司主营业务收入按产品类别可分为五大板块，分别为 AI智算(6.65亿元，占 2025H1主营收入的94.85%）、专业图形加速（0.29亿元，占2025H1主营收入的4.19%）、桌 面级图形加速（346.34万元，占2025H1主营收入的0.49%）、SoC（254.20万元，占2025 H1 主营收入的0.36%）、其他产品（75.47万元，占2025H1主营收入的0.11%）； 整体来看，公司 AI智算领域收入实现较快增长，成为了现阶段公司收入的主要来源。 图1：公司收入规模及增速变化 图2：公司归母净利润及增速变化 【第 1 页 > 第 5 页】 图3：公司销售毛利率及净利润率变化 图4：公司ROE变化 【第 1 页 > 第 5 页 > （二）行业情况】 公司聚焦GPU的研发、设计和销售； 根据主营产品类别，公司归属于 GPU行业。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_006",
+      "question": "摩尔线程研报选取了哪些可比公司？可比公司的2024年平均收入规模、平均PS-TTM和销售毛利率是多少？",
+      "expected_answer": "研报选取海光信息、寒武纪、风神股份、景嘉微、沐曦股份作为摩尔线程可比公司。2024年度可比公司的平均收入规模为28.87亿元，平均PS-TTM为70.09X，销售毛利率为54.39%；相较而言，摩尔线程营收规模未及同业平均，销售毛利率处于同业中高位。",
+      "answer_keywords": [
+        "海光信息",
+        "寒武纪",
+        "风神股份",
+        "景嘉微",
+        "沐曦股份",
+        "28.87亿元",
+        "70.09X",
+        "54.39%"
+      ],
+      "question_type": "text_numeric",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:ea50984c-bca3-58d5-bbe1-2444ac866a94"
+      ],
+      "source_documents": [
+        "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:ea50984c-bca3-58d5-bbe1-2444ac866a94",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "c424c3b0-8f5e-4d3a-9821-cf067d5e6489",
+          "document_name": "2025-11-16_12页_华金证券_新股覆盖研究：摩尔线程_【发现报告 fxbaogao.com】.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "ea50984c-bca3-58d5-bbe1-2444ac866a94",
+          "chunk_index": 33,
+          "title_path": "第 1 页 > 第 9 页 > （五）同行业上市公司指标对比",
+          "token_count": 256,
+          "index_version": 6,
+          "excerpt": "预计扣非归母净利润为-12.38亿元至-8.78亿元， 亏损幅度同比收窄24.20%至46.24%。 公司聚焦GPU领域； 根据业务的相似性，选取了海光信息、寒武纪、风神股份、景嘉微、 沐曦股份为摩尔线程的可比上市公司。 从上述可比公司来看，2024年度可比公司的平均收入规 模为 28.87亿元、平均PS-TTM（剔除待上市的沐曦股份/算数平均）为 70.09X，销售毛利率为 54.39%； 相较而言，公司营收规模未及同业平均，销售毛利率则处于同业的中高位区间。 表2：同行业上市公司指标对比 代码 简称 总市值 (亿元) PS-TTM 2024年营业收 入(亿元) 2024年营 收增速 2024年归 母净利润 （亿元） 2024年归 母净利润 增速 2024年 销售毛利 率 2024年 ROE（摊 薄） 688041.SH 淓冥倽惋 4,932.48 39.41"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_007",
+      "question": "中金公司中期报告称2025年上半年资本市场活跃度有哪些关键表现？",
+      "expected_answer": "2025年上半年A股日均成交额为1.39万亿元，同比增长61%，半年度水平再创历史新高；新成立公募基金份额5111亿份，股票型ETF规模突破3万亿元；上交所新增A股开户账户数1259.8万户，同比增长32.8%。",
+      "answer_keywords": [
+        "1.39万亿元",
+        "61%",
+        "5111亿份",
+        "股票型ETF",
+        "3万亿元",
+        "1259.8万户"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:c4a0184f-9995-51a3-9876-de0a8f1ffce9"
+      ],
+      "source_documents": [
+        "中金公司2025年中期报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:c4a0184f-9995-51a3-9876-de0a8f1ffce9",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "b301f3ff-7109-4a96-9705-3015d2c0f120",
+          "document_name": "中金公司2025年中期报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "c4a0184f-9995-51a3-9876-de0a8f1ffce9",
+          "chunk_index": 36,
+          "title_path": "第 1 页 > 第 16 页",
+          "token_count": 332,
+          "index_version": 2,
+          "excerpt": "2025年上半年資本市場活躍度繼續提升。 2025年上半年A股日均成交額1.39萬億元，相比去年同期增長61% ，半 年度水平再創下歷史新高。 一方面機構投資者規模繼續擴張，上半年新成立公募基金份額5,111億份，資產淨值 規模進一步提升，其中股票型ETF規模突破3萬億元，相比2024年繼續增長； 保險資金在股票和證券投資基金的運 用餘額再創歷史新高。 另一方面，個人投資者也保持活躍，上半年上交所新增A股開戶賬戶數量達1,259.8萬戶， 同比增長32.8%。 當前中國市場整體估值在全球仍具備較強吸引力，股息率相比於國內債市收益率也有明顯優 勢，隨著中長期改革持續推進，中國資本市場仍然充滿發展機遇。 貨幣政策保持適度寬鬆。 2024年末中共中央政治局會議將貨幣政策取向從「穩健」轉為「適度寬鬆」，2025年上半年 人民銀行綜合運用降准等貨幣政策工具，加大中長期流動性支持，整體流動性保持充裕； 通過用好用足各項結 構性貨幣政策工具，"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_008",
+      "question": "中金公司中期报告如何描述2025年上半年证券行业盈利改善的市场背景？",
+      "expected_answer": "市场情绪回暖和低基数共同推动行业盈利增长。上半年A股日均成交额同比增长61%至13902亿元，日均两融余额同比增长20%至1.84万亿元；港股IPO融资规模同比增长714%至140亿美元，港股日均成交额同比增长118%至2402亿港币。这些因素带动经纪、投行和投资收入改善。",
+      "answer_keywords": [
+        "13902亿元",
+        "1.84万亿元",
+        "714%",
+        "140亿美元",
+        "2402亿港币",
+        "经纪收入",
+        "投行收入"
+      ],
+      "question_type": "synthesis",
+      "difficulty": "hard",
+      "evidence_item_ids": [
+        "chunk:a354a952-f06b-5aa4-ba83-21ad29aafbd3"
+      ],
+      "source_documents": [
+        "中金公司2025年中期报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "父块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:a354a952-f06b-5aa4-ba83-21ad29aafbd3",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "父块",
+          "document_id": "b301f3ff-7109-4a96-9705-3015d2c0f120",
+          "document_name": "中金公司2025年中期报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": true,
+            "is_child": false
+          },
+          "chunk_id": "a354a952-f06b-5aa4-ba83-21ad29aafbd3",
+          "chunk_index": 37,
+          "title_path": "第 1 页 > 第 17 页",
+          "token_count": 427,
+          "index_version": 2,
+          "excerpt": "016 管理層討論與分析 年新發放企業貸款加權平均利率3.3% ，同比下降約45bp ，新發放的個人住房貸款利率3.1% ，較上年同期下降約 60個基點，綜合融資成本較低。精準有力的貨幣政策進一步提升金融服務對經濟結構調整、經濟高質量發展的 適配性和精準性，為推動經濟回升向好持續營造良好的貨幣金融環境。 證券行業格局 市場情緒回暖及低基數效應共同作用下，2025年上半年證券行業盈利顯著增長。儘管2025年上半年境內主要股 債指數受境內外宏觀政策環境波動影響呈現較大震盪，但整體仍保持向上向好態勢。市場情緒提振推動下，上 半年A股日均成交額同比增長61%至13,902億元，日均兩融餘額同比增長20%至1.84萬億元。與此同時，在中國 資產重估及境內企業赴港上市熱情回升的背景下，港股一二級市場表現亮眼，上半年港股IPO融資規模同比增長 714%至140億美元，日均成交額同比增長118%至2,402億港幣。在此態勢下，行業經紀收入、投資"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_009",
+      "question": "2025年上半年，中金公司在股权融资和全球IPO服务方面有哪些核心数据？",
+      "expected_answer": "市场层面，A股IPO完成51单、融资373.55亿元，A股再融资完成63单、融资6229.04亿元；港股IPO完成42单、融资140.00亿美元。公司层面，中金服务中资企业全球IPO合计21单、融资111.44亿美元，排名市场第一。",
+      "answer_keywords": [
+        "A股IPO",
+        "51单",
+        "373.55亿元",
+        "A股再融资",
+        "6229.04亿元",
+        "港股IPO",
+        "42单",
+        "111.44亿美元"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "hard",
+      "evidence_item_ids": [
+        "chunk:f931c8b8-7534-5f39-94eb-eba942bff260"
+      ],
+      "source_documents": [
+        "中金公司2025年中期报告.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "父块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:f931c8b8-7534-5f39-94eb-eba942bff260",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "父块",
+          "document_id": "b301f3ff-7109-4a96-9705-3015d2c0f120",
+          "document_name": "中金公司2025年中期报告.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": true,
+            "is_child": false
+          },
+          "chunk_id": "f931c8b8-7534-5f39-94eb-eba942bff260",
+          "chunk_index": 65,
+          "title_path": "第 1 页 > 第 25 页 > （一） 投資銀行",
+          "token_count": 462,
+          "index_version": 2,
+          "excerpt": "股權融資3 市場環境 2025年上半年，A股IPO共完成51單，融資規模人民幣373.55億元，同比增長15.0%；A股再融資共完成63單， 融資規模人民幣6,229.04億元，同比增長720.7%。 港股一級市場方面，港股IPO共完成42單，融資規模140.00億美元，同比增長713.7%；港股再融資及減持共 完成155單，交易規模206.78億美元，同比增長493.3%。 美股一級市場方面，中資企業美股IPO共完成20單，融資規模8.27億美元，同比增長42.9%。中資企業美股 再融資及減持共完成7單，交易規模10.91億美元，同比增長16.6%。 經營舉措及業績 2025年上半年，本公司服務中資企業全球IPO合計21單，融資規模111.44億美元，排名市場第一。 2025年上半年，本公司作為主承銷商完成A股IPO項目2單，主承銷金額人民幣13.55億元。本公司作為主承 銷商完成A股再融資項目7單，主承銷金額人民幣672.4"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_010",
+      "question": "世运电路2023年上半年和第二季度的收入、归母净利润表现如何？",
+      "expected_answer": "2023年上半年世运电路实现营业收入21.51亿元，同比下降2.32%；归母净利润1.96亿元，同比提升46.85%。第二季度营业收入11.36亿元，同比降低7.23%；归母净利润1.21亿元，同比增长40.26%。",
+      "answer_keywords": [
+        "21.51亿元",
+        "2.32%",
+        "1.96亿元",
+        "46.85%",
+        "11.36亿元",
+        "1.21亿元"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:42947dc9-5ef5-5d2a-8c6c-f57c9791b7e8"
+      ],
+      "source_documents": [
+        "【兴证电子】世运电路2023中报点评.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:42947dc9-5ef5-5d2a-8c6c-f57c9791b7e8",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+          "document_name": "【兴证电子】世运电路2023中报点评.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "42947dc9-5ef5-5d2a-8c6c-f57c9791b7e8",
+          "chunk_index": 3,
+          "title_path": "投资要点",
+          "token_count": 258,
+          "index_version": 2,
+          "excerpt": " 公告＃：公司发布 2023 年中报，上半年实现营业收入 21.51 亿元，同比下降2.32%； 归母净利润 1.96 亿元，同比提升 46.85%。 其中第二季度营业收入 11.36亿元，同比降低 7.23%； 归母净利润 1.21 亿元，同比增长 40.26%。  终端需求疲软，收入短期承压。 公司上半年收入同比下降 2.32%，主要受终端需求疲软、下游渠道持续调整库存影响。 公司目前下游应用领域中，汽车电子份额占比最高，同时公司也在大力拓展风力、光伏及储能相关产品的 PCB业务。 Q2 收入环比上升 11.88%，主要因为稼动率有所提升。  产品结构优化，盈利能力提升。 公司 2023 年上半年毛利率 17.61%，同比上升 2.55pct，主要因为：1）产品结构持续优化，高附加值产品占比提升，平均单价提高； 2）原材料价格下降； 3）人民币兑美元贬值也对毛利率有拉动作用。 Q2 毛利率 16.34%，同比上升 0."
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_011",
+      "question": "世运电路2023年二季度毛利率和上半年费用率、经营现金流有哪些变化？",
+      "expected_answer": "2023年二季度毛利率为16.34%，同比上升0.34pct、环比下降2.69pct，主要因为部分产品价格下降。上半年销售费率、研发费率同比分别下降0.11pct和0.46pct，管理费率同比上升0.66pct；上半年汇兑收益约3863万元，经营活动现金流量净额6.45亿元。",
+      "answer_keywords": [
+        "16.34%",
+        "0.34pct",
+        "2.69pct",
+        "0.11",
+        "0.46",
+        "0.66",
+        "3863万元",
+        "6.45亿元"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:78a576d7-1bac-5540-bd07-b36e3038c787"
+      ],
+      "source_documents": [
+        "【兴证电子】世运电路2023中报点评.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:78a576d7-1bac-5540-bd07-b36e3038c787",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+          "document_name": "【兴证电子】世运电路2023中报点评.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "78a576d7-1bac-5540-bd07-b36e3038c787",
+          "chunk_index": 4,
+          "title_path": "投资要点",
+          "token_count": 293,
+          "index_version": 2,
+          "excerpt": "Q2 毛利率 16.34%，同比上升 0.34pct，环比下降 2.69pct，主要因为部分产品价格有所下降。 费用方面，2023 年上半年销售、研发费率同比分别下降 0.11 和 0.46pct，管理费率同比上升 0.66pct，上半年汇兑收益约 3863 万元，也对利润有所贡献。 单二季度销售、管理、研发费率同比分别变化-0.72、+0.96、-0.39pct。 上半年经营活动现金流量净额 6.45 亿元，经营质量优异。  车用 PCB 需求持续增长，新能源+数通领域打开成长空间。 车用 PCB 领域，公司是特斯拉的核心供应商之一，为其提供涵盖电动车三电领域关键零部件产品，同时也供货宝马、大众、保时捷、克莱斯勒、奔驰、小鹏等新能源汽车品牌，已经实现了 24 层硬板、5 阶 HDI（包括任意层互连）、6oz 厚铜多层板、多层软板、多层 HDI 软硬结合板的 批量生产能力。 同时公司也在大力拓展风力、光伏及储能相关产品的 PC"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_012",
+      "question": "世运电路研报对2023-2025年归母净利润、PE和投资评级的判断是什么？",
+      "expected_answer": "研报维持盈利预测，预计世运电路2023-2025年归母净利润分别为4.99亿元、5.79亿元、6.72亿元；对应2023年8月29日收盘价的PE为17.9倍、15.4倍、13.3倍，并维持“增持”评级。",
+      "answer_keywords": [
+        "4.99亿元",
+        "5.79亿元",
+        "6.72亿元",
+        "17.9倍",
+        "15.4倍",
+        "13.3倍",
+        "增持"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:2caa7323-5043-523e-9ae1-fd1cdc02bddc"
+      ],
+      "source_documents": [
+        "【兴证电子】世运电路2023中报点评.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:2caa7323-5043-523e-9ae1-fd1cdc02bddc",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "子块",
+          "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+          "document_name": "【兴证电子】世运电路2023中报点评.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "2caa7323-5043-523e-9ae1-fd1cdc02bddc",
+          "chunk_index": 5,
+          "title_path": "投资要点",
+          "token_count": 272,
+          "index_version": 2,
+          "excerpt": "同时公司也在大力拓展风力、光伏及储能相关产品的 PCB 业务，随着国外传统能源价格上升以及国内双碳战略的影响加深，未来需求有望提升。 此外，公司大力拓展物联网、云计算、光通信等增长市场的技术和产品，在云端数据中心高多层超低损耗服务器 PCB 方面，已实现 24 层超低损耗服务器和 5G 通信类 PCB 的量产，28 层产品也已经具备制造能力。  盈利预测及投资建议：我们维持此前的盈利预测，预计公司 2023-2025 年归母净利润分别为 4.99、5.79、6.72 亿元，对应当前股价（2023 年 8 月 29 日收盘价）PE 为 17.9 倍、15.4 倍和 13.3 倍，维持“增持”评级。 风险提示：汽车销量下滑； 新能源汽车渗透不及预期； 产能爬坡缓慢。 主要财务指标 来源：WIND，兴业证券经济与金融研究院整理 附表 资＄g产sc负wb债b|表公 单位:百万元 现金流量表 单位:百万元 利润表 单位:百万元 主要财务"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_013",
+      "question": "世运电路财务数据表中，2025E的营业收入、归母净利润、ROE和市盈率分别是多少？",
+      "expected_answer": "2025E世运电路营业收入为6181百万元，归母净利润为672百万元，ROE为20.3%，市盈率为13.3倍。",
+      "answer_keywords": [
+        "6181",
+        "672",
+        "20.3%",
+        "13.3"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:2f4030f1-36eb-5053-939d-fc0a63539b88"
+      ],
+      "source_documents": [
+        "【兴证电子】世运电路2023中报点评.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:2f4030f1-36eb-5053-939d-fc0a63539b88",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+          "document_name": "【兴证电子】世运电路2023中报点评.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "2f4030f1-36eb-5053-939d-fc0a63539b88",
+          "chunk_index": 15,
+          "title_path": "财务数据表",
+          "token_count": 223,
+          "index_version": 2,
+          "excerpt": "| 会计年度 | 2022 | 2023E | 2024E | 2025E | | 营业收入(百万元) | 4432 | 4881 | 5473 | 6181 | | 同比增长 | 17.9% | 10.1% | 12.1% | 12.9% | | 归母净利润(百万元) | 434 | 499 | 579 | 672 | | 同比增长 | 107.0% | 15.1% | 16.0% | 16.0% | | 毛利率 | 18.8% | 19.6% | 20.5% | 20.9% | | ROE | 14.5% | 16.0% | 18.0% | 20.3% | | 每股收益(元) | 0.82 | 0.94 | 1.09 | 1.26 | | 市盈率 | 20.6 | 17.9 | 15.4 | 13.3 | ```"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_014",
+      "question": "世运电路市场数据表显示的日期、收盘价、总股本和总资产是多少？",
+      "expected_answer": "市场数据日期为2023-08-29，收盘价16.81元，总股本532.18百万股，总资产5863.07百万元。",
+      "answer_keywords": [
+        "2023-08-29",
+        "16.81",
+        "532.18",
+        "5863.07"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:bac62009-56f5-5da6-806c-7014b4ad8af7"
+      ],
+      "source_documents": [
+        "【兴证电子】世运电路2023中报点评.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:bac62009-56f5-5da6-806c-7014b4ad8af7",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "87edc8cd-b377-4783-8a13-c2b73828d071",
+          "document_name": "【兴证电子】世运电路2023中报点评.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "bac62009-56f5-5da6-806c-7014b4ad8af7",
+          "chunk_index": 17,
+          "title_path": "财务数据表 > 图片 2",
+          "token_count": 110,
+          "index_version": 2,
+          "excerpt": "| 市场数据日期 | 2023-08-29 | | 收盘价（元） | 16.81 | | 总股本（百万股） | 532.18 | | 流通股本（百万股） | 532.18 | | 净资产（百万元） | 2990.3 | | 总资产（百万元） | 5863.07 | | 每股净资产（元） | 5.62 |"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_015",
+      "question": "同仁堂的历史起源、上市时间、业务范围和主要产品是什么？",
+      "expected_answer": "同仁堂前身始创于1669年（清康熙八年），同仁堂股份成立并于1997年在上交所上市，已成为集中药生产、销售、科研和配送为一体的大型中医药企业。主要产品包括安宫牛黄丸、牛黄清心丸、同仁大活络丸、乌鸡白凤丸、六味地黄丸、金匮肾气丸等，常年生产中成药超过400个品规。",
+      "answer_keywords": [
+        "1669年",
+        "1997年",
+        "中药生产",
+        "销售",
+        "科研",
+        "配送",
+        "超过400个品规"
+      ],
+      "question_type": "text_fact",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:b4b0cde7-446b-5eaf-b318-77936ad45dfe"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:b4b0cde7-446b-5eaf-b318-77936ad45dfe",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "b4b0cde7-446b-5eaf-b318-77936ad45dfe",
+          "chunk_index": 1,
+          "title_path": " 精品国药代表，民族瑰宝传承",
+          "token_count": 172,
+          "index_version": 2,
+          "excerpt": "【精品国药代表，民族瑰宝传承首次覆盖报告】 公司深度 公司前身始创于公元 1669 年（清康熙八年），迄今已有 356 年悠久历史。同仁堂股份成立于 1997 年，同年上交所上市，已经成为集中药生产、销售、科研和配送为一体的大型中医药企业。主要产品包括安宫牛黄丸、牛黄清心丸、同仁大活络丸、乌鸡白凤丸、六味地黄丸、金匮肾气丸等为代表的众多经典传统中药产品，常年生产的中成药超过 400 个品规，覆盖心脑血管、补益、清热、妇科、儿科等多领域，丰富的产品资源形成对品牌发展和稳健经营的有力支撑。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_016",
+      "question": "同仁堂研报如何概括公司的大品种战略和中医药全产业链经营模式？",
+      "expected_answer": "公司销售前五大产品组成基本稳定，安宫牛黄系列、同仁牛黄清心系列、六味地黄系列和金匮肾气系列连续五年位居销售前五，前五大单品销售额占医药工业销售约46%，且毛利率显著高于医药工业整体；安宫牛黄系列是核心代表产品，内地零售市场市占率超50%。全产业链方面，公司覆盖中药材种植、中成药生产和药品零售，形成从上游道地药材、中游生产到下游零售门店的闭环。",
+      "answer_keywords": [
+        "前五大产品",
+        "46%",
+        "安宫牛黄",
+        "市占率超50%",
+        "中药材种植",
+        "中成药生产",
+        "药品零售"
+      ],
+      "question_type": "synthesis",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:8bc98bc0-ec92-5f81-8c6a-fbc8cf169e28"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:8bc98bc0-ec92-5f81-8c6a-fbc8cf169e28",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "8bc98bc0-ec92-5f81-8c6a-fbc8cf169e28",
+          "chunk_index": 3,
+          "title_path": " 精品国药经营范式：大品种战略，全产业链经营",
+          "token_count": 294,
+          "index_version": 2,
+          "excerpt": "大品种战略、精品战略发展范式。 2019-2023 年，公司销售前五大产品组成基本稳定，安宫牛黄系列、同仁牛黄清心系列、六味地黄系列和金匮肾气系列连续五年位居公司销售前五大产品，前五大单品销售额在公司医药工业销售中占比稳定在 46%左右，但毛利率显著高于医药工业整体； 安宫牛黄系列是公司核心代表产品，内地零售市场市占率超 50%。 公司持续对品种群进行全面梳理并细化分类，遴选 50 多个重点培育的潜力大品种，在生产、供应、研发和营销等方面予以资源倾斜； 2023 年底推出“御药传奇系列”首批精品品规。 中医药全产业链经营模式。 公司在中医药产业链基本做到全产业覆盖，业务涵盖中药材种植、中成药生产和药品零售等多个领域，形成了完整的产业链闭环。 “药材好，药才好”，对上游原料坚持“道地药材”原则，规模化、规范化种植和管理，保证中药材地头质量； 中游常年生产超 400 个品种中药产品，安宫牛黄丸双天然市占率绝对领先； 下游医药商业零售"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_017",
+      "question": "同仁堂研报提到的“两个变化”是什么？具体数据和影响如何？",
+      "expected_answer": "两个变化是中药材价格下降和核心原料天然牛黄供应改善。中药材价格指数从2024年7月高点2252点降至2025年3月3日的1856点，跌幅17.6%，缓解成本压力；牛黄进口试点打开原料供应限制瓶颈，为同仁堂等含牛黄成分药品生产企业扩大天然牛黄供应带来便利。",
+      "answer_keywords": [
+        "中药材价格下降",
+        "牛黄进口试点",
+        "2252点",
+        "1856点",
+        "17.6%",
+        "供应限制瓶颈"
+      ],
+      "question_type": "text_numeric",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:cd28a698-996f-546a-a6a8-9b810e03bf99"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:cd28a698-996f-546a-a6a8-9b810e03bf99",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "cd28a698-996f-546a-a6a8-9b810e03bf99",
+          "chunk_index": 5,
+          "title_path": "两个变化：上游中药材价格和核心原料天然牛黄供应。",
+          "token_count": 170,
+          "index_version": 2,
+          "excerpt": "1、中药材价格下降，缓解成本压力。从2024 年 7 月份开始，中药材价格指数开始持续下跌，2025 年3 月3 日最新价格指数为1856 点，相对 2024 年7月高点 2252 点，半年多时间跌幅 17.6%，时间长达 8 年的中药材大面积涨价趋势初步得到遏制。 2、牛黄进口试点，打开原料供应限制瓶颈：牛黄进口试点政策，申请人限制为试点区域内处方含牛黄中成药品种的药品上市许可持有人，全球肉牛存栏量是国内十倍，天然牛黄进口试点，为同仁堂等含牛黄成分药品生产企业，扩大天然牛黄供应带来便利，打开生产原料供应限制瓶颈。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_018",
+      "question": "同仁堂2024-2026年的盈利预测、EPS、毛利率和评级是什么？",
+      "expected_answer": "研报预测同仁堂2024-2026年营业收入为187.7亿元、203.3亿元、222.7亿元；归母净利润为16.7亿元、19.4亿元、22.6亿元；EPS为1.22元、1.41元、1.65元；毛利率为44.5%、45.5%、46.5%。同仁堂2024E PE约30倍，略高于可比公司均值28X，首次覆盖给予“推荐”评级。",
+      "answer_keywords": [
+        "187.7",
+        "203.3",
+        "222.7",
+        "16.7",
+        "19.4",
+        "22.6",
+        "1.22",
+        "1.41",
+        "1.65",
+        "推荐"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:1e48fccd-30c1-5b87-b374-044685f871fd"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:1e48fccd-30c1-5b87-b374-044685f871fd",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "1e48fccd-30c1-5b87-b374-044685f871fd",
+          "chunk_index": 11,
+          "title_path": "盈利预测与投资评级",
+          "token_count": 148,
+          "index_version": 2,
+          "excerpt": "我们预测公司 2024-2026 年，营业收入分别为 187.7/203.3/222.7 亿元，分别同比增 5.1%/8.3%/9.5%；归母净利润分别为 16.7/19.4/22.6 亿元，分别同比增0.3%/15.8%/16.7%；每股 EPS 分别为 1.22/1.41/1.65 元；毛利率分别为44.5%/45.5%/46.5%。 据 Wind 一致预期，2024 年可比公司平均 PE 倍数为 28X，同仁堂 PE（2024E）约 30 倍，市盈率估值略高于可比公司均值，首次覆盖给予“推荐”评级。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_019",
+      "question": "同仁堂医药工业分治疗领域毛利率表中，2023年各治疗领域毛利率分别是多少？",
+      "expected_answer": "2023年同仁堂医药工业分治疗领域毛利率分别为：心脑血管类57.6%，补益类37.4%，妇科类42.4%，清热类35.0%，其他中药42.4%。",
+      "answer_keywords": [
+        "57.6%",
+        "37.4%",
+        "42.4%",
+        "35.0%"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:f7b0a2aa-94a2-5d4a-a222-7fa6fa147ab9"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:f7b0a2aa-94a2-5d4a-a222-7fa6fa147ab9",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "f7b0a2aa-94a2-5d4a-a222-7fa6fa147ab9",
+          "chunk_index": 92,
+          "title_path": "2019-2023年同仁堂医药工业分治疗领域毛利率变化 > 各年份各治疗领域毛利率数据",
+          "token_count": 188,
+          "index_version": 2,
+          "excerpt": "| 年份 | 心脑血管类 | 补益类 | 妇科类 | 清热类 | 其他中药 | | 2019年 | 60.7% | 35.9% | 34.2% | 25.1% | 45.5% | | 2020年 | 59.0% | 38.3% | 29.7% | 39.7% | 42.3% | | 2021年 | 60.0% | 42.5% | 49.4% | 36.1% | 40.3% | | 2022年 | 61.2% | 43.0% | 38.1% | 34.4% | 40.3% | | 2023年 | 57.6% | 37.4% | 42.4% | 35.0% | 42.4% |"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_020",
+      "question": "同仁堂医药工业经营业绩表显示，2020-2023年医药工业收入和归母净利润如何变化？",
+      "expected_answer": "2020-2023年医药工业收入分别为76.5亿元、88.8亿元、98.4亿元、110.8亿元；归母净利润分别为8.9亿元、10.7亿元、12.4亿元、13.8亿元，整体呈稳健增长。",
+      "answer_keywords": [
+        "76.5",
+        "88.8",
+        "98.4",
+        "110.8",
+        "8.9",
+        "10.7",
+        "12.4",
+        "13.8"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:14936ef5-1732-5067-aa3c-570fb91aab7a"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:14936ef5-1732-5067-aa3c-570fb91aab7a",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "14936ef5-1732-5067-aa3c-570fb91aab7a",
+          "chunk_index": 96,
+          "title_path": "2020-2023年同仁堂医药工业经营业绩稳健增长 > 图表描述 > 数据",
+          "token_count": 117,
+          "index_version": 2,
+          "excerpt": "| 年份 | 医药工业（亿元） | 归母净利润（亿元） | 营收同比% | 利润同比% | | 2020年 | 76.5 | 8.9 | - | - | | 2021年 | 88.8 | 10.7 | - | - | | 2022年 | 98.4 | 12.4 | - | - | | 2023年 | 110.8 | 13.8 | - | - |"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_021",
+      "question": "香港同仁堂安宫牛黄丸双天然价格表中，2023年和2024年6月的零售价及提价幅度是多少？",
+      "expected_answer": "2023年香港同仁堂安宫牛黄丸双天然零售价为1060港币/丸，提价幅度19.1%；2024年6月零售价为1280港币/丸，提价幅度20.8%。",
+      "answer_keywords": [
+        "1060",
+        "19.1%",
+        "1280",
+        "20.8%"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:4adb40ba-0cff-5fcf-b48c-c273ea9d8508"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:4adb40ba-0cff-5fcf-b48c-c273ea9d8508",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "4adb40ba-0cff-5fcf-b48c-c273ea9d8508",
+          "chunk_index": 147,
+          "title_path": "香港同仁堂安宫牛黄丸双天然（3g/丸）历年提价及幅度 > 数据点",
+          "token_count": 152,
+          "index_version": 2,
+          "excerpt": "| 年份 | 零售价（港币/丸） | 提价幅度（%） | | 2009年 | 405 | - | | 2010年 | 435 | 7.4% | | 2011年 | 490 | 12.6% | | 2012年 | 670 | 36.7% | | 2015年 | 720 | 7.5% | | 2017年 | 770 | 5.9% | | 2019年 | 890 | 15.6% | | 2023年 | 1060 | 19.1% | | 2024年6月 | 1280 | 20.8% |"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_022",
+      "question": "国电电力2025年上半年的营业收入、归母净利润、扣非归母净利润和平均上网电价表现如何？",
+      "expected_answer": "2025年上半年国电电力实现营业收入776.55亿元，同比下降9.52%；归母净利润36.87亿元，同比下降27.39%；扣非归母净利润34.10亿元，同比增长56.12%。平均上网电价为409.70元/兆瓦时，同比下降29.51元/兆瓦时，降幅6.7%。",
+      "answer_keywords": [
+        "776.55亿元",
+        "9.52%",
+        "36.87亿元",
+        "27.39%",
+        "34.10亿元",
+        "56.12%",
+        "409.70"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:aa930667-8408-5971-b251-f3ce8ede4dea"
+      ],
+      "source_documents": [
+        "国电电力.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:aa930667-8408-5971-b251-f3ce8ede4dea",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+          "document_name": "国电电力.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "aa930667-8408-5971-b251-f3ce8ede4dea",
+          "chunk_index": 1,
+          "title_path": "核心观点",
+          "token_count": 259,
+          "index_version": 2,
+          "excerpt": "【25H1 扣非归母净利润同比+56%，未来三年现金分红规划发布】 【国电电力（600795.SH）】 优于大市 营业收入同比下降，扣非归母净利润大幅增长。 2025 年上半年，公司实现营业收入 776.55 亿元，同比下降 9.52%； 归母净利润 36.87 亿元，同比下降 27.39%； 扣非归母净利润 34.10 亿元，同比增长 56.12%。 公司营业收入下降主要系售电单价同比下降，2025 年上半年公司平均上网电价409.70 元/兆瓦时，同比下降 29.51 元/兆瓦时，降幅为 6.7%。 公司归母净利润同比减少 45.11%，主要原因：一是去年同期公司转让控股子公司国电建投内蒙古能源有限公司投资收益增加，二是去年同期大兴川电站计提在建工程减值准备，本期无此项。 扣非归母净利润同比增加56.12%，主要原因是上期公司转让控股子公司国电建投内蒙古能源有限公司非经常性损益增加。 公司持续推进各类电源项目建设，装机容量稳"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_023",
+      "question": "国电电力2025-2027年现金分红规划的核心要求是什么？2025年上半年拟分红多少？",
+      "expected_answer": "公司2025-2027年现金分红规划要求，在足额提取法定公积金、任意公积金后，每年现金分配利润原则上不低于当年归母净利润的60%，且每股派发现金红利不低于0.22元（含税）。2025年上半年拟每10股派发现金红利1.00元（含税），预计分红17.84亿元，占当期归母净利润48.38%。",
+      "answer_keywords": [
+        "60%",
+        "0.22元",
+        "每10股派发现金红利1.00元",
+        "17.84亿元",
+        "48.38%"
+      ],
+      "question_type": "text_numeric",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:b1379a0a-4109-5d01-8330-26c7afd136da"
+      ],
+      "source_documents": [
+        "国电电力.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "父块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:b1379a0a-4109-5d01-8330-26c7afd136da",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "父块",
+          "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+          "document_name": "国电电力.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": true,
+            "is_child": false
+          },
+          "chunk_id": "b1379a0a-4109-5d01-8330-26c7afd136da",
+          "chunk_index": 0,
+          "title_path": "核心观点",
+          "token_count": 665,
+          "index_version": 2,
+          "excerpt": "【25H1 扣非归母净利润同比+56%，未来三年现金分红规划发布】 【国电电力（600795.SH）】 优于大市 营业收入同比下降，扣非归母净利润大幅增长。2025 年上半年，公司实现营业收入 776.55 亿元，同比下降 9.52%；归母净利润 36.87 亿元，同比下降 27.39%；扣非归母净利润 34.10 亿元，同比增长 56.12%。公司营业收入下降主要系售电单价同比下降，2025 年上半年公司平均上网电价409.70 元/兆瓦时，同比下降 29.51 元/兆瓦时，降幅为 6.7%。公司归母净利润同比减少 45.11%，主要原因：一是去年同期公司转让控股子公司国电建投内蒙古能源有限公司投资收益增加，二是去年同期大兴川电站计提在建工程减值准备，本期无此项。扣非归母净利润同比增加56.12%，主要原因是上期公司转让控股子公司国电建投内蒙古能源有限公司非经常性损益增加。 公司持续推进各类电源项目建设，装机容量稳步增长，保障"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_024",
+      "question": "国电电力2025年上半年的发电量、上网电量及光伏发电表现如何？",
+      "expected_answer": "2025年上半年国电电力发电量2060.26亿千瓦时，可比口径同比下降2.03%；上网电量1958.01亿千瓦时，同比下降1.96%。其中光伏发电量103.35亿千瓦时，同比增长122.55%；光伏上网电量102.02亿千瓦时，同比增长122.85%。",
+      "answer_keywords": [
+        "2060.26亿千瓦时",
+        "1958.01亿千瓦时",
+        "103.35亿千瓦时",
+        "122.55%",
+        "102.02亿千瓦时",
+        "122.85%"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:26a53acf-b493-5473-a254-d355275c1914"
+      ],
+      "source_documents": [
+        "国电电力.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:26a53acf-b493-5473-a254-d355275c1914",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "子块",
+          "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+          "document_name": "国电电力.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "26a53acf-b493-5473-a254-d355275c1914",
+          "chunk_index": 9,
+          "title_path": "相关研究报告",
+          "token_count": 289,
+          "index_version": 2,
+          "excerpt": "图1：国电电力营业收入及增速（单位：亿元） 图2：国电电力单季营业收入（单位：亿元） 资料来源：公司公告、Wind、国信证券经济研究所整理资料来源：公司公告、Wind、国信证券经济研究所整理资料来源：公司公告、Wind、国信证券经济研究所整理资料来源：公司公告、Wind、国信证券经济研究所整理火电发电量 同比下降，光伏发电量同比大幅增长。 2025 年上半年，公司发电量2060.26 亿千瓦时，可比口径同比下降 2.03%； 上网电量 1958.01 亿千瓦时，可比口径同比下降 1.96%； 火电发电量 1614.67 亿千瓦时（-7.40%），上网电量 1518.40亿千瓦时（-7.51%）； 水电发电量 228.70 亿千瓦时，上网电量 226.85 亿千瓦时（-6.44%）； 风电发电量 113.55 亿千瓦时（+10.37%），上网电量 110.74 亿千瓦时（+11.11%）； 光伏发电量 103.35 亿千瓦时（+1"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_025",
+      "question": "国电电力2025年上半年毛利率、标煤单价、费用率和净利率有哪些变化？",
+      "expected_answer": "2025年上半年公司毛利率为16.27%，同比增加1.65pct，主要受煤价下降影响；入炉综合标煤单价831.48元/吨，同比下降87.46元/吨，降幅9.52%。财务费用率、管理费用率分别为3.71%和1.18%，同比分别减少0.04pct和0.15pct；净利率较2024年同期减少3.00pct至8.90%。",
+      "answer_keywords": [
+        "16.27%",
+        "1.65pct",
+        "831.48元/吨",
+        "87.46元/吨",
+        "3.71%",
+        "1.18%",
+        "8.90%"
+      ],
+      "question_type": "numeric_fact",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:169f9d91-08ba-56dd-b2f8-36a9b4968e9e"
+      ],
+      "source_documents": [
+        "国电电力.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:169f9d91-08ba-56dd-b2f8-36a9b4968e9e",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "子块",
+          "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+          "document_name": "国电电力.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "169f9d91-08ba-56dd-b2f8-36a9b4968e9e",
+          "chunk_index": 10,
+          "title_path": "相关研究报告",
+          "token_count": 233,
+          "index_version": 2,
+          "excerpt": "光伏发电量 103.35 亿千瓦时（+122.55%），上网电量 102.02亿千瓦时（+122.85%）。 图3：国电电力归母净利润及增速（单位：亿元） 图4：国电电力单季归母净利润（单位：亿元） 毛利率同比增加，费用率有所下降，投资收益同比减少使得净利率水平下行。 2025年上半年，公司毛利率为 16.27%，同比增加 1.65pct，毛利率水平有所增加，主要系煤价下降影响，2025 年上半年公司入炉综合标煤单价 831.48 元/吨，同比下降 87.46 元/吨，降幅 9.52%。 费用率方面，2025 年上半年，公司财务费用率、管理费用率分别为 3.71%、1.18%，财务费用率同比减少 0.04pct，管理费用率同比减少 0.15pct。 同期内，由于今年无资产处置影响，投资收益下降，公司净利率较 2024 同期减少 3.00pct 至 8.90%。"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_026",
+      "question": "国电电力现金流表中，25H1的经营性、投资性和融资性净现金流分别约为多少？",
+      "expected_answer": "表中25H1经营性净现金流约250亿元，投资性净现金流约-200亿元，融资性净现金流约-200亿元。",
+      "answer_keywords": [
+        "约250",
+        "约-200",
+        "经营性净现金流",
+        "投资性净现金流",
+        "融资性净现金流"
+      ],
+      "question_type": "table_lookup",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "chunk:9b3c813f-bec5-5e3d-8e58-adeb6159baa0"
+      ],
+      "source_documents": [
+        "国电电力.pdf"
+      ],
+      "evidence_categories": [
+        "表格"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:9b3c813f-bec5-5e3d-8e58-adeb6159baa0",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表格",
+          "chunk_role": "子块",
+          "document_id": "b04f70ed-2412-4c3f-b29c-da52d7164823",
+          "document_name": "国电电力.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": true,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "9b3c813f-bec5-5e3d-8e58-adeb6159baa0",
+          "chunk_index": 41,
+          "title_path": "国电电力现金流情况（单位：亿元） > 数据",
+          "token_count": 181,
+          "index_version": 2,
+          "excerpt": "| 年份/时期 | 经营性净现金流 | 投资性净现金流 | 融资性净现金流 | | 2020 | 约350 | -150 | 约-250 | | 2021 | 约220 | 约-150 | 约-100 | | 2022 | 约380 | 约-350 | 约50 | | 2023 | 约420 | 约-450 | 约50 | | 2024 | 约550 | 约-450 | 约-100 | | 24H1 | 约220 | 约-200 | 约-200 | | 25H1 | 约250 | 约-200 | 约-200 |"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_027",
+      "question": "润本股份2025H1的业绩、渠道扩展和产品更新有哪些要点？",
+      "expected_answer": "2025H1润本股份实现总营业收入8.95亿元，同比增长20.31%；归母净利润1.88亿元，同比增长4.16%。渠道方面新增与山姆渠道合作，并已开发胖东来、永辉、大润发、沃尔玛、7-11、名创优品、屈臣氏、美宜佳、华润超市等KA渠道以及WOW COLOUR等特通渠道。产品方面，25H1升级或新推出40余款单品。",
+      "answer_keywords": [
+        "8.95亿元",
+        "20.31%",
+        "1.88亿元",
+        "4.16%",
+        "山姆",
+        "40余款单品"
+      ],
+      "question_type": "text_numeric",
+      "difficulty": "medium",
+      "evidence_item_ids": [
+        "chunk:f62b597c-97c9-58fb-9b1a-ce93fe4b1162"
+      ],
+      "source_documents": [
+        "润本股份.pdf"
+      ],
+      "evidence_categories": [
+        "表单"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:f62b597c-97c9-58fb-9b1a-ce93fe4b1162",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "表单",
+          "chunk_role": "子块",
+          "document_id": "f2034eca-5e2d-4c01-bffb-b03e5c411f6b",
+          "document_name": "润本股份.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": true,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "f62b597c-97c9-58fb-9b1a-ce93fe4b1162",
+          "chunk_index": 1,
+          "title_path": "投资要点：",
+          "token_count": 287,
+          "index_version": 2,
+          "excerpt": "【积极拓展线下渠道 期待青少年系列新品表现】 【润本股份(603193.SH)】 【联系人】 【证券分析师】 【未分类】 2h0y2z5q d年at0e8ma月rk20 日 投资评级： 买入（维持） 丁一SAC：S1350524040003dingyi@huayuanstock.com 市场表现： 事件：公司 25 H1 实现总营业收入 8.95 亿元，同比增长 20.31%； 实现归母净利润1.88 亿元，同比增长 4.16%。 渠道方面，25H1 新增与山姆渠道合作。 公司一方面在天猫、京东、抖音、拼多多等电商平台保持较高的市场占有率，其产品及店铺在多个平台获得奖项，持续扩大品牌影响力，另一方面，公司通过非平台经销商已开发合作线下渠道包括胖东来、永辉、大润发、沃尔玛、7-11、名创优品、屈臣氏、美宜佳、华润超市等 KA 渠道以及 WOW COLOUR 等特通 渠道。 公司在夯实线上渠道的优势地位基础上积极扩展线下渠道，持续提"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_028",
+      "question": "芯片发展报告称美国AI企业为何从GPU向ASIC芯片过渡？有哪些例子和数据？",
+      "expected_answer": "随着模型参数规模饱和增长、预训练投资边际效用递减，头部模型厂商更重视模型优化和推理效率，美国AI企业正从采购GPU向ASIC芯片过渡。2025年美国科技巨头开始大规模部署面向AI推理的ASIC芯片，其特定任务能效比GPU高5-10倍；谷歌推出第六代TPU Trillium，Meta计划在2025年底部署自研AI推理ASIC。过去一年谷歌产品和API每月处理token量从2024年4月的9.7万亿增至1000万亿，增长100倍。",
+      "answer_keywords": [
+        "ASIC",
+        "5-10倍",
+        "Trillium",
+        "Meta",
+        "9.7万亿",
+        "1000万亿",
+        "100倍"
+      ],
+      "question_type": "text_numeric",
+      "difficulty": "hard",
+      "evidence_item_ids": [
+        "chunk:3b7355c7-2a48-58dd-b035-1bf3e60828ea"
+      ],
+      "source_documents": [
+        "芯片发展.pdf"
+      ],
+      "evidence_categories": [
+        "文本"
+      ],
+      "evidence_roles": [
+        "子块"
+      ],
+      "evidence": [
+        {
+          "item_id": "chunk:3b7355c7-2a48-58dd-b035-1bf3e60828ea",
+          "item_type": "chunk",
+          "modality": "text",
+          "category": "文本",
+          "chunk_role": "子块",
+          "document_id": "9af0df79-fe8a-4908-bc50-1f877a1af4e9",
+          "document_name": "芯片发展.pdf",
+          "attributes": {
+            "is_text": true,
+            "is_table": false,
+            "is_form": false,
+            "is_image": false,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": true
+          },
+          "chunk_id": "3b7355c7-2a48-58dd-b035-1bf3e60828ea",
+          "chunk_index": 9,
+          "title_path": "（一）美国：推理需求全面爆发，商业化闭环逐渐跑通",
+          "token_count": 278,
+          "index_version": 2,
+          "excerpt": "从供给端来看，当前美国人工智能产业发展仍处于领先地位，AI工具的渗透率和商业化程度提升明显。 随着模型参数规模的饱和式增长，预训练投资的边际效用递减，单纯依靠扩大模型规模来提升性能的策略变得不可持续，头部模型厂商更加注重模型优化和推理效率提升。 传导至算力芯片需求上，美国AI企业正从采购GPU向ASIC芯片快速过渡。 2025 年，美国科技巨头已开始大规模部署专为AI推理设计的ASIC芯片，这类芯片在特定任务上的能效比GPU高出 5-10 倍。 例如，谷歌已推出第六代TPU芯片Trillium，专为大模型推理优化； Meta也宣布将在2025 年底部署其自研的AI推理ASIC芯片，以应对模型推理成本下降带来的挑战。 从需求端来看，Agent产品通过沉淀用户数据反哺大模型产品，叠加模型推理成本显著下滑，应用端的需求吞吐量实现快速增长。 API调用数据方面，过去一年，谷歌产品和API每月处理的token量1从 2024 年 4 月份"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_029",
+      "question": "整合数据中，同仁堂研报第1张图片资产的尺寸、文件大小和文件类型是什么？",
+      "expected_answer": "同仁堂研报第1张图片资产为JPEG图片，尺寸为756×420，文件大小为57825字节。",
+      "answer_keywords": [
+        "756",
+        "420",
+        "57825",
+        "image/jpeg"
+      ],
+      "question_type": "image_metadata",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "image:4ba33184-8137-4183-9f92-48c04203f890:4ba33184-8137-4183-9f92-48c04203f890-d079fd19ddd8/003c31bf4bf6-3f8674b0e6d184594d819651b2e09bb4bb51253b778629a67d179ef043c69ab5.jpg"
+      ],
+      "source_documents": [
+        "同仁堂研报.pdf"
+      ],
+      "evidence_categories": [
+        "图片"
+      ],
+      "evidence_roles": [
+        "图片资产"
+      ],
+      "evidence": [
+        {
+          "item_id": "image:4ba33184-8137-4183-9f92-48c04203f890:4ba33184-8137-4183-9f92-48c04203f890-d079fd19ddd8/003c31bf4bf6-3f8674b0e6d184594d819651b2e09bb4bb51253b778629a67d179ef043c69ab5.jpg",
+          "item_type": "image",
+          "modality": "image",
+          "category": "图片",
+          "chunk_role": "图片资产",
+          "document_id": "4ba33184-8137-4183-9f92-48c04203f890",
+          "document_name": "同仁堂研报.pdf",
+          "attributes": {
+            "is_text": false,
+            "is_table": false,
+            "is_form": false,
+            "is_image": true,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": false
+          },
+          "image_index": 1,
+          "path": "/root/autodl-tmp/my-rag/storage/parsed/mineru-images/4ba33184-8137-4183-9f92-48c04203f890-d079fd19ddd8/003c31bf4bf6-3f8674b0e6d184594d819651b2e09bb4bb51253b778629a67d179ef043c69ab5.jpg",
+          "relative_path": "storage/parsed/mineru-images/4ba33184-8137-4183-9f92-48c04203f890-d079fd19ddd8/003c31bf4bf6-3f8674b0e6d184594d819651b2e09bb4bb51253b778629a67d179ef043c69ab5.jpg",
+          "mime_type": "image/jpeg",
+          "width": 756,
+          "height": 420,
+          "size_bytes": 57825,
+          "sha256": "177806709f04eceab7813f11ac3aaf04ea8f4f6f558edd2d88782349b1d9321f"
+        }
+      ]
+    },
+    {
+      "id": "finance_eval_030",
+      "question": "整合数据中，芯片发展报告第2张图片资产的尺寸、文件大小和文件类型是什么？",
+      "expected_answer": "芯片发展报告第2张图片资产为JPEG图片，尺寸为1104×588，文件大小为183029字节。",
+      "answer_keywords": [
+        "1104",
+        "588",
+        "183029",
+        "image/jpeg"
+      ],
+      "question_type": "image_metadata",
+      "difficulty": "easy",
+      "evidence_item_ids": [
+        "image:9af0df79-fe8a-4908-bc50-1f877a1af4e9:9af0df79-fe8a-4908-bc50-1f877a1af4e9-97bf6f9d0618/0d301d769ebd-e3a6126814796a1ff0cce191a1c605b34e61d7985ce9a08f84775af9f9fbab74.jpg"
+      ],
+      "source_documents": [
+        "芯片发展.pdf"
+      ],
+      "evidence_categories": [
+        "图片"
+      ],
+      "evidence_roles": [
+        "图片资产"
+      ],
+      "evidence": [
+        {
+          "item_id": "image:9af0df79-fe8a-4908-bc50-1f877a1af4e9:9af0df79-fe8a-4908-bc50-1f877a1af4e9-97bf6f9d0618/0d301d769ebd-e3a6126814796a1ff0cce191a1c605b34e61d7985ce9a08f84775af9f9fbab74.jpg",
+          "item_type": "image",
+          "modality": "image",
+          "category": "图片",
+          "chunk_role": "图片资产",
+          "document_id": "9af0df79-fe8a-4908-bc50-1f877a1af4e9",
+          "document_name": "芯片发展.pdf",
+          "attributes": {
+            "is_text": false,
+            "is_table": false,
+            "is_form": false,
+            "is_image": true,
+            "is_chart": false,
+            "is_parent": false,
+            "is_child": false
+          },
+          "image_index": 2,
+          "path": "/root/autodl-tmp/my-rag/storage/parsed/mineru-images/9af0df79-fe8a-4908-bc50-1f877a1af4e9-97bf6f9d0618/0d301d769ebd-e3a6126814796a1ff0cce191a1c605b34e61d7985ce9a08f84775af9f9fbab74.jpg",
+          "relative_path": "storage/parsed/mineru-images/9af0df79-fe8a-4908-bc50-1f877a1af4e9-97bf6f9d0618/0d301d769ebd-e3a6126814796a1ff0cce191a1c605b34e61d7985ce9a08f84775af9f9fbab74.jpg",
+          "mime_type": "image/jpeg",
+          "width": 1104,
+          "height": 588,
+          "size_bytes": 183029,
+          "sha256": "f0c1d4472930e0ed94c10733fa46c71f6b3323feb84b9051933d60e3f3b3fce6"
+        }
+      ]
+    }
+  ]
+}
